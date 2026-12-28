@@ -77,5 +77,18 @@
    "s13.webp",
    "s14.webp"
   ]
+ },
+ {
+  "id": "p1798463447773",
+  "name": "Vadivelu 3",
+  "cat": "Funny",
+  "by": "Dhanush",
+  "version": "1798463447774",
+  "anim": true,
+  "files": [
+   "s1.webp",
+   "s2.webp",
+   "s3.webp"
+  ]
  }
 ]
