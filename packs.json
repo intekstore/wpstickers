@@ -83,7 +83,7 @@
   "name": "Vadivelu 3",
   "cat": "Funny",
   "by": "Dhanush",
-  "version": "1798463563861",
+  "version": "1798463582403",
   "anim": true,
   "files": [
    "s1.webp",
@@ -91,7 +91,8 @@
    "s3.webp",
    "s4.webp",
    "s5.webp",
-   "s6.webp"
+   "s6.webp",
+   "s7.webp"
   ],
   "featured": []
  }
