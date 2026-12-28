@@ -4,7 +4,7 @@
 
 <p align="center">Fun sticker packs for WhatsApp and Kural.</p>
 
-<p align="center"><a href="https://intekstore.github.io/wpstickers/"><b>Browse packs</b></a> · <a href="https://intekstore.github.io/wpstickers/privacy.html">Privacy policy</a> · <a href="https://intekstore.github.io/wpstickers/terms.html">Terms of use</a></p>
+<p align="center"><a href="https://intekstore.github.io/wpstickers/#download"><b>Download</b></a> · <a href="https://intekstore.github.io/wpstickers/privacy.html">Privacy policy</a> · <a href="https://intekstore.github.io/wpstickers/terms.html">Terms of use</a></p>
 
 ## About
 
