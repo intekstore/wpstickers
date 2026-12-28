@@ -1,11 +1,9 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stickers admin | intekstore</title>
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="stickers.css">
-<style>.card{margin-bottom:14px}button{font:inherit;font-weight:700;background:#0A58E6;color:#fff;border:0;border-radius:12px;padding:10px 18px;margin:4px;cursor:pointer}button:disabled{opacity:.5}.del{background:#B3172B}input,select{font:inherit;width:100%;padding:11px;margin:5px 0;border:1px solid #CBD8F5;border-radius:10px}</style></head>
-<body><div class="hero"><div class="wrap"><h1>Stickers admin</h1><p class="lead"><a class="btn" href="./">View site</a></p></div></div>
-<main class="wrap sec">
-<section class="card" id="login"><h3>Sign in</h3><p>Paste a fine-grained GitHub token with <b>Contents: Read and write</b> for this repository only.</p>
-<input id="token" type="password" placeholder="github_pat_…"><label><input id="keep" type="checkbox" style="width:auto"> Keep me signed in on this device</label><br><button id="in">Sign in</button></section>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickers admin</title><link rel="stylesheet" href="style.css">
+<header><h1>Stickers admin</h1><a class="btn light" href="./">View site</a></header>
+<main>
+<section class="card" id="login"><h3>Sign in</h3>
+<input id="token" type="password" placeholder="Access token"><label><input id="keep" type="checkbox" style="width:auto"> Keep me signed in on this device</label><br><button id="in">Sign in</button></section>
 <div id="panel" hidden><section class="card"><h3>New pack</h3><input id="name" placeholder="Pack name" maxlength="60"><input id="by" placeholder="Contributor name (optional)" maxlength="40">
 <select id="cat"><option>Funny<option>Festival<option>Love<option>Greetings<option>Friends<option>Other</select>
 <p>3 to 30 pictures, or 3 to 30 GIFs (not mixed).</p><input id="files" type="file" accept="image/*" multiple><button id="pub">Publish pack</button></section>
@@ -13,7 +11,7 @@
 <p id="msg" role="status"></p>
 </main><script src="webp.js"></script><script>
 const REPO='intekstore/wpstickers', BRANCH='main', $=id=>document.getElementById(id);
-let token=sessionStorage.t||localStorage.t||'';
+let token=sessionStorage.t||localStorage.t||'', sha=BRANCH; const open_=new Set();
 const say=m=>$('msg').textContent=m;
 async function gh(path,body,method,raw){
   const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{method:method||(body?'POST':'GET'),cache:'no-store',
@@ -29,7 +27,7 @@ async function commit(message,change){
   for(const f of files)tree.push({path:f.path,mode:'100644',type:'blob',sha:f.data?(await gh('/git/blobs',{content:b64(f.data),encoding:'base64'})).sha:null});
   tree.push({path:'packs.json',mode:'100644',type:'blob',content:JSON.stringify(next,null,1)});
   const t=await gh('/git/trees',{base_tree:base,tree}), c=await gh('/git/commits',{message,tree:t.sha,parents:[head]});
-  await gh('/git/refs/heads/'+BRANCH,{sha:c.sha},'PATCH');return next}
+  await gh('/git/refs/heads/'+BRANCH,{sha:c.sha},'PATCH');sha=c.sha;return next}
 function draw(src,w,h,size,margin){
   const c=Object.assign(document.createElement('canvas'),{width:size,height:size}),r=(size-2*margin)/Math.max(w,h);
   c.getContext('2d').drawImage(src,(size-w*r)/2,(size-h*r)/2,w*r,h*r);return c}
@@ -56,19 +54,56 @@ async function animated(file){
     if(frames.length<2)break;
     const data=animatedWebp(frames,512);if(data.length<500000)return {data,tray}}
   throw Error(file.name+' is still over 500 KB')}
+const url=(p,f)=>`https://raw.githubusercontent.com/${REPO}/${sha}/packs/${p.id}/${f}`;
+const tag=(t,p={})=>Object.assign(document.createElement(t),p);
+const cover=p=>(p.featured||[])[0]||p.files[0];
+async function trayFrom(src){const i=await createImageBitmap(src instanceof Blob?src:await(await fetch(src)).blob());return blob(draw(i,i.width,i.height,96,2),'image/png')}
+// Edits one pack in a single commit. edit() changes the pack and returns files to add or delete
+async function save(id,edit){
+  say('Saving…');
+  list(await commit('Edit pack '+id,async all=>{const p=all.find(x=>x.id===id);if(!p)throw Error('Pack no longer exists');
+    const before=cover(p), files=await edit(p);p.featured=(p.featured||[]).filter(f=>p.files.includes(f));p.version=String(Date.now());
+    if(cover(p)!==before){const n=files.find(f=>f.path.endsWith('/'+cover(p))&&f.data);
+      files.push({path:`packs/${id}/tray.png`,data:await trayFrom(n?new Blob([n.data],{type:'image/webp'}):url(p,cover(p)))})}
+    return {next:all,files}}));say('Saved. The site updates in a minute or two.')}
+function choose(accept,done){const i=tag('input',{type:'file',accept});i.onchange=()=>i.files[0]&&busy(()=>done(i.files[0]));i.click()}
+// New images always get a new file name, so the app never shows a stale copy
+async function upload(p,file,old){
+  if((file.type==='image/gif')!==!!p.anim)throw Error(p.anim?'This is an animated pack: choose a GIF':'This is a still pack: choose a picture, not a GIF');
+  const made=await(p.anim?animated(file):still(file)), name=`s${Math.max(...p.files.map(f=>+f.match(/\d+/)[0]))+1}.webp`;
+  const out=[{path:`packs/${p.id}/${name}`,data:made.data}];
+  if(old){p.files=p.files.map(f=>f===old?name:f);p.featured=(p.featured||[]).map(f=>f===old?name:f);out.push({path:`packs/${p.id}/${old}`})}else p.files.push(name);
+  return out}
+function editor(p){
+  const box=tag('div'),name=tag('input',{value:p.name,maxLength:60}),by=tag('input',{value:p.by||'',placeholder:'Contributor name',maxLength:40}),cat=$('cat').cloneNode(true);
+  cat.id='';if(![...cat.options].some(o=>o.value===p.cat))cat.add(new Option(p.cat));cat.value=p.cat;
+  const grid=tag('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px';
+  grid.append(...p.files.map(f=>{const cell=tag('div'),star=(p.featured||[]).includes(f);cell.style.textAlign='center';
+    cell.append(tag('img',{src:url(p,f),alt:'Sticker'}),
+      tag('button',{textContent:star?'★ Featured':'☆ Feature',onclick:()=>busy(()=>save(p.id,q=>{const x=q.featured||[];
+        if(!x.includes(f)&&x.length>=4)throw Error('Up to 4 featured stickers');q.featured=x.includes(f)?x.filter(y=>y!==f):[...x,f];return []}))}),
+      tag('button',{textContent:'Replace',onclick:()=>choose(p.anim?'image/gif':'image/*',file=>save(p.id,q=>upload(q,file,f)))}),
+      tag('button',{textContent:'Remove',className:'del',onclick:()=>confirm('Remove this sticker?')&&busy(()=>save(p.id,q=>{
+        if(q.files.length<=3)throw Error('A pack needs at least 3 stickers');q.files=q.files.filter(y=>y!==f);return [{path:`packs/${q.id}/${f}`}]}))}));
+    return cell}));
+  box.append(name,by,cat,
+    tag('button',{textContent:'Save details',onclick:()=>busy(()=>save(p.id,q=>{if(!name.value.trim())throw Error('Enter a pack name');q.name=name.value.trim();q.by=by.value.trim();q.cat=cat.value;return []}))}),
+    tag('button',{textContent:'Add sticker',disabled:p.files.length>=30,onclick:()=>choose(p.anim?'image/gif':'image/*',file=>save(p.id,q=>{if(q.files.length>=30)throw Error('A pack holds 30 stickers');return upload(q,file)}))}),
+    tag('button',{textContent:'Delete pack',className:'del',onclick:()=>confirm(`Delete “${p.name}”?`)&&busy(async()=>{
+      list(await commit('Delete pack '+p.id,all=>({next:all.filter(x=>x.id!==p.id),files:[...p.files,'tray.png'].map(f=>({path:`packs/${p.id}/${f}`}))})));say('Deleted.')})}),grid);
+  return box}
 function list(packs){
   $('list').replaceChildren(...packs.slice().reverse().map(p=>{
-    const row=document.createElement('p'),img=Object.assign(new Image(),{src:`packs/${p.id}/tray.png`,alt:''}),b=document.createElement('button');
-    img.style.width='40px';img.style.verticalAlign='middle';b.textContent='Delete';b.className='del';
-    b.onclick=()=>{if(confirm(`Delete “${p.name}”?`))busy(async()=>{
-      list(await commit('Delete pack '+p.id,all=>({next:all.filter(x=>x.id!==p.id),files:[...p.files,'tray.png'].map(f=>({path:`packs/${p.id}/${f}`}))})));say('Deleted. The site updates in a minute or two.')})};
-    row.append(img,` ${p.name} · ${p.cat} · ${p.files.length} `,b);return row}));
+    const d=tag('details',{className:'card',open:open_.has(p.id)}),head=tag('summary'),img=tag('img',{src:url(p,cover(p)),alt:''});
+    img.style.cssText='width:56px;vertical-align:middle;margin-right:8px';head.append(img,`${p.name} · ${p.cat} · ${p.files.length}`);d.append(head);
+    const fill=()=>{if(d.open&&d.children.length<2)d.append(editor(p))};
+    d.ontoggle=()=>{d.open?open_.add(p.id):open_.delete(p.id);fill()};fill();return d}));
   if(!packs.length)$('list').textContent='No packs yet.'}
 async function busy(job){document.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{await job()}catch(e){say(e.message)}document.querySelectorAll('button').forEach(b=>b.disabled=false)}
 const enter=()=>busy(async()=>{
   const repo=await gh('');if(!repo.permissions?.push)throw Error('This token cannot write to the repository');
-  list(await gh('/contents/packs.json?ref='+BRANCH,null,null,true));$('login').hidden=true;$('panel').hidden=false;say('')});
+  sha=(await gh('/git/ref/heads/'+BRANCH)).object.sha;list(await gh('/contents/packs.json?ref='+sha,null,null,true));$('login').hidden=true;$('panel').hidden=false;say('')});
 $('in').onclick=()=>{token=$('token').value.trim();sessionStorage.t=token;if($('keep').checked)localStorage.t=token;$('token').value='';enter()};
 $('out').onclick=()=>{sessionStorage.removeItem('t');localStorage.removeItem('t');location.reload()};
 $('pub').onclick=()=>busy(async()=>{
@@ -81,4 +116,4 @@ $('pub').onclick=()=>busy(async()=>{
   list(await commit('Add pack '+id,all=>({next:[...all,pack],files:[...made.map((m,i)=>({path:`packs/${id}/${files[i]}`,data:m.data})),{path:`packs/${id}/tray.png`,data:made[0].tray}]})));
   $('name').value=$('files').value='';say('Published. The site updates in a minute or two.')});
 if(token)enter();
-</script></body></html>
+</script></html>
