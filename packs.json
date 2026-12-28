@@ -463,7 +463,7 @@
   "name": "Cute Girl",
   "cat": "Reactions",
   "by": "",
-  "version": "1798491171440",
+  "version": "1798491471157",
   "anim": false,
   "files": [
    "s1.webp",
@@ -488,7 +488,9 @@
    "s20.webp",
    "s21.webp"
   ],
-  "featured": []
+  "featured": [
+   "s21.webp"
+  ]
  },
  {
   "id": "p1798491443146",
