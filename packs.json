@@ -183,7 +183,7 @@
   "name": "Tamil Machi",
   "cat": "Other",
   "by": "Velu",
-  "version": "1798470358581",
+  "version": "1798470420564",
   "anim": false,
   "files": [
    "s1.webp",
@@ -210,6 +210,9 @@
    "s22.webp",
    "s23.webp",
    "s24.webp",
+   "s25.webp"
+  ],
+  "featured": [
    "s25.webp"
   ]
  }
