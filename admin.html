@@ -1,7 +1,9 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stickers admin</title><link rel="stylesheet" href="style.css">
-<header><h1>Stickers admin</h1><a class="btn light" href="./">View site</a></header>
-<main>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Stickers admin | intekstore</title>
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="stickers.css">
+<style>.card{margin-bottom:14px}button{font:inherit;font-weight:700;background:#0A58E6;color:#fff;border:0;border-radius:12px;padding:10px 18px;margin:4px;cursor:pointer}button:disabled{opacity:.5}.del{background:#B3172B}input,select{font:inherit;width:100%;padding:11px;margin:5px 0;border:1px solid #CBD8F5;border-radius:10px}</style></head>
+<body><div class="hero"><div class="wrap"><h1>Stickers admin</h1><p class="lead"><a class="btn" href="./">View site</a></p></div></div>
+<main class="wrap sec">
 <section class="card" id="login"><h3>Sign in</h3><p>Paste a fine-grained GitHub token with <b>Contents: Read and write</b> for this repository only.</p>
 <input id="token" type="password" placeholder="github_pat_…"><label><input id="keep" type="checkbox" style="width:auto"> Keep me signed in on this device</label><br><button id="in">Sign in</button></section>
 <div id="panel" hidden><section class="card"><h3>New pack</h3><input id="name" placeholder="Pack name" maxlength="60"><input id="by" placeholder="Contributor name (optional)" maxlength="40">
@@ -79,4 +81,4 @@ $('pub').onclick=()=>busy(async()=>{
   list(await commit('Add pack '+id,all=>({next:[...all,pack],files:[...made.map((m,i)=>({path:`packs/${id}/${files[i]}`,data:m.data})),{path:`packs/${id}/tray.png`,data:made[0].tray}]})));
   $('name').value=$('files').value='';say('Published. The site updates in a minute or two.')});
 if(token)enter();
-</script></html>
+</script></body></html>

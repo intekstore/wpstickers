@@ -1,23 +1,17 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stickers · Inteksoft</title><link rel="stylesheet" href="style.css">
-<header><h1>Stickers</h1><p>Fun sticker packs for WhatsApp and Kural</p><a class="btn light" href="#packs">Browse packs</a> <a class="btn light" id="apk" hidden>Download app</a></header>
-<main>
-<section class="card"><h3>How it works</h3><p>1. Browse the packs. 2. Get the Stickers app. 3. Tap <b>Add to WhatsApp</b> or <b>Add to Kural</b>.</p></section>
-<div id="packs"><div id="cats"></div><div id="list">Loading…</div></div>
-<section class="card"><h3>Share your pack</h3><p>Email your pictures or GIFs, a pack name and your name to <a href="mailto:inteksoft@proton.me?subject=New%20sticker%20pack">inteksoft@proton.me</a>. Send only what you have permission to share. Every pack is checked before it appears.</p></section>
-<section class="card"><h3>Terms and privacy</h3><p>No adult, hateful, abusive, illegal or copyrighted content, and no one’s photo without permission. Packs are public and anyone may save them. To have a pack removed, email us. This site has no accounts; it is hosted by GitHub, which receives normal connection details such as your IP address.</p></section>
-</main><footer>Powered by Inteksoft Solutions · Developer: Palani · <a href="admin.html">Admin</a></footer>
-<script>
-const $=id=>document.getElementById(id), el=(t,p={})=>Object.assign(document.createElement(t),p);
-const get=u=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
-get('version.json').then(v=>{if(v&&v.url){$('apk').href=v.url;$('apk').hidden=false}});
-get('packs.json').then(packs=>{
-  if(!packs){$('list').textContent='Could not load packs.';return}
-  const show=cat=>{
-    $('list').replaceChildren(...packs.filter(p=>cat==='All'||p.cat===cat).reverse().map(p=>{
-      const c=el('section',{className:'card'}),g=el('div',{className:'grid'});
-      g.append(...p.files.map(f=>el('img',{src:`packs/${p.id}/${f}`,loading:'lazy',alt:p.name+' sticker'})));
-      c.append(el('h3',{textContent:p.name}),el('p',{textContent:`${p.cat} · ${p.files.length} stickers${p.anim?' · Animated':''}${p.by?' · by '+p.by:''}`}),g);return c}));
-    if(!$('list').children.length)$('list').textContent='No sticker packs yet.'};
-  $('cats').append(...['All',...new Set(packs.map(p=>p.cat))].map(n=>el('button',{textContent:n,onclick:()=>show(n)})));show('All')});
-</script></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickers for Android | intekstore</title>
+<meta name="description" content="Stickers: Fun sticker packs for WhatsApp and Kural. Browse packs, add to your chat app, animated stickers.">
+<link rel="canonical" href="https://intekstore.github.io/wpstickers/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#060E3C">
+<link rel="icon" href="/wpstickers/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/wpstickers/favicon-32.png"><link rel="apple-touch-icon" href="/wpstickers/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="intekstore"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="Stickers for Android | intekstore"><meta property="og:description" content="Stickers: Fun sticker packs for WhatsApp and Kural. Browse packs, add to your chat app, animated stickers."><meta property="og:url" content="https://intekstore.github.io/wpstickers/">
+<meta property="og:image" content="https://intekstore.github.io/wpstickers/og-image.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Stickers for Android | intekstore">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Stickers for Android | intekstore"><meta name="twitter:description" content="Stickers: Fun sticker packs for WhatsApp and Kural. Browse packs, add to your chat app, animated stickers."><meta name="twitter:image" content="https://intekstore.github.io/wpstickers/og-image.jpg?v=2">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Stickers", "description": "Stickers: Fun sticker packs for WhatsApp and Kural. Browse packs, add to your chat app, animated stickers.", "url": "https://intekstore.github.io/wpstickers/", "operatingSystem": "Android", "applicationCategory": "Tools", "image": "https://intekstore.github.io/wpstickers/og-image.jpg", "publisher": {"@type": "Organization", "name": "intekstore", "url": "https://intekstore.github.io/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Stickers?", "acceptedAnswer": {"@type": "Answer", "text": "Sticker packs from intekstore for WhatsApp and Kural."}}, {"@type": "Question", "name": "How do I add a pack?", "acceptedAnswer": {"@type": "Answer", "text": "Get the Stickers app, then tap Add to WhatsApp or Add to Kural."}}, {"@type": "Question", "name": "Can I submit my own pack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Email your pictures or GIFs, a pack name and your name to inteksoft@proton.me. Every pack is checked first."}}, {"@type": "Question", "name": "How do I remove a pack?", "acceptedAnswer": {"@type": "Answer", "text": "Email us and ask for it to be removed."}}]}</script>
+</head>
+<body data-repo="wpstickers" data-page="home"><main><div class="hero"><div class="wrap"><h1>Stickers</h1><p class="lead">Fun sticker packs for WhatsApp and Kural.</p></div></div><div class="wrap sec"><ul><li>Browse packs: Find packs by category.</li><li>Add to your chat app: Add a pack to WhatsApp or Kural from the Stickers app.</li><li>Animated stickers: Enjoy moving packs as well as still ones.</li><li>Share your own: Email us your pictures or GIFs.</li></ul><p><a href="https://github.com/intekstore/wpstickers/releases/latest">Latest release</a></p></div></main><div id="extra"><section class="sec" id="packs"><div class="wrap"><h2>Sticker packs</h2><div id="cats"></div><div id="list">Loading…</div><div class="card"><h3>Share your pack</h3><p>Email your pictures or GIFs, a pack name and your name to <a href="mailto:inteksoft@proton.me?subject=New%20sticker%20pack">inteksoft@proton.me</a>. Send only what you have permission to share.</p></div><p class="muted"><a href="admin.html">Admin</a></p></div></section></div><link rel="stylesheet" href="stickers.css"><script src="stickers.js"></script><section class="sec"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>What is Stickers?</summary><p>Sticker packs from intekstore for WhatsApp and Kural.</p></details><details><summary>How do I add a pack?</summary><p>Get the Stickers app, then tap Add to WhatsApp or Add to Kural.</p></details><details><summary>Can I submit my own pack?</summary><p>Yes. Email your pictures or GIFs, a pack name and your name to inteksoft@proton.me. Every pack is checked first.</p></details><details><summary>How do I remove a pack?</summary><p>Email us and ask for it to be removed.</p></details></div></section><script src="/assets/site.js"></script></body></html>

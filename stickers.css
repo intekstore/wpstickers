@@ -1,0 +1,1 @@
+.pgrid{display:block}#extra .card{margin-bottom:14px}#extra .grid{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));margin-top:10px;gap:8px}#extra .grid img{width:100%;aspect-ratio:1;object-fit:contain}#cats button{font:inherit;background:#0A58E6;color:#fff;border:0;border-radius:12px;padding:8px 16px;margin:0 8px 8px 0;cursor:pointer}
