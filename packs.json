@@ -2,9 +2,9 @@
  {
   "id": "p1798468828455",
   "name": "Rajini",
-  "cat": "Other",
+  "cat": "Actors",
   "by": "Dhanush",
-  "version": "1798468828456",
+  "version": "1798477829892",
   "anim": false,
   "files": [
    "s1.webp",
@@ -21,7 +21,8 @@
    "s12.webp",
    "s13.webp",
    "s14.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798469280900",
