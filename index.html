@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickers · Inteksoft</title><link rel="stylesheet" href="style.css">
+<header><h1>Stickers</h1><p>Fun sticker packs for WhatsApp and Kural</p><a class="btn light" href="#packs">Browse packs</a> <a class="btn light" id="apk" hidden>Download app</a></header>
+<main>
+<section class="card"><h3>How it works</h3><p>1. Browse the packs. 2. Get the Stickers app. 3. Tap <b>Add to WhatsApp</b> or <b>Add to Kural</b>.</p></section>
+<div id="packs"><div id="cats"></div><div id="list">Loading…</div></div>
+<section class="card"><h3>Share your pack</h3><p>Email your pictures or GIFs, a pack name and your name to <a href="mailto:inteksoft@proton.me?subject=New%20sticker%20pack">inteksoft@proton.me</a>. Send only what you have permission to share. Every pack is checked before it appears.</p></section>
+<section class="card"><h3>Terms and privacy</h3><p>No adult, hateful, abusive, illegal or copyrighted content, and no one’s photo without permission. Packs are public and anyone may save them. To have a pack removed, email us. This site has no accounts; it is hosted by GitHub, which receives normal connection details such as your IP address.</p></section>
+</main><footer>Powered by Inteksoft Solutions · Developer: Palani · <a href="admin.html">Admin</a></footer>
+<script>
+const $=id=>document.getElementById(id), el=(t,p={})=>Object.assign(document.createElement(t),p);
+const get=u=>fetch(u+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+get('version.json').then(v=>{if(v&&v.url){$('apk').href=v.url;$('apk').hidden=false}});
+get('packs.json').then(packs=>{
+  if(!packs){$('list').textContent='Could not load packs.';return}
+  const show=cat=>{
+    $('list').replaceChildren(...packs.filter(p=>cat==='All'||p.cat===cat).reverse().map(p=>{
+      const c=el('section',{className:'card'}),g=el('div',{className:'grid'});
+      g.append(...p.files.map(f=>el('img',{src:`packs/${p.id}/${f}`,loading:'lazy',alt:p.name+' sticker'})));
+      c.append(el('h3',{textContent:p.name}),el('p',{textContent:`${p.cat} · ${p.files.length} stickers${p.anim?' · Animated':''}${p.by?' · by '+p.by:''}`}),g);return c}));
+    if(!$('list').children.length)$('list').textContent='No sticker packs yet.'};
+  $('cats').append(...['All',...new Set(packs.map(p=>p.cat))].map(n=>el('button',{textContent:n,onclick:()=>show(n)})));show('All')});
+</script></html>
