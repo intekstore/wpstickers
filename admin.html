@@ -1,59 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stickers admin | intekstore</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060E3C">
 <link rel="icon" href="/wpstickers/favicon.ico">
-<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-.adm h2{font-size:22px}.adm .card{margin:14px 0}
-.adm input:not([type=checkbox]):not([type=file]),.adm select{display:block;width:100%;padding:11px 12px;margin:6px 0;border:1px solid #CBD8F5;border-radius:12px;font:inherit;background:#fff;color:inherit}
-.adm button,.adm .pick{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:#0A58E6;color:#fff;border:0;border-radius:12px;padding:12px 22px;margin:4px 4px 4px 0;font:inherit;font-weight:700;cursor:pointer}
-.adm button.del{background:#B3172B}.adm button:disabled{opacity:.5}
-.adm .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
-.adm .cell{border:1px solid #CBD8F5;border-radius:12px;padding:8px;text-align:center;background:#F3F6FE}
-.adm .cell img{width:100%;aspect-ratio:1;object-fit:contain}.adm .cell button{padding:7px 10px;margin:2px}
-.adm summary{display:flex;gap:12px;align-items:center}.adm summary img{width:56px;height:56px;object-fit:contain}
-.adm .msg{position:sticky;bottom:10px;background:#060E3C;color:#fff;border-radius:12px;padding:12px 16px}
-.adm [hidden]{display:none!important}
-.adm #login{max-width:480px;margin:0 auto}
-</style></head>
-<body data-repo="wpstickers" data-page="admin"><main class="adm">
-<div class="hero"><div class="wrap"><h1><i class="fa-solid fa-screwdriver-wrench"></i> Sticker admin</h1><p class="lead">Manage sticker packs.</p></div></div>
-<div class="wrap sec">
-<form class="card" id="login"><h2><i class="fa-solid fa-lock"></i> Sign in</h2>
-<input id="user" placeholder="Username" autocomplete="username" required>
-<input id="token" type="password" placeholder="Password" autocomplete="current-password" required>
-<label><input id="keep" type="checkbox"> Keep me signed in</label><br><button><i class="fa-solid fa-right-to-bracket"></i> Sign in</button></form>
-<div id="panel" hidden>
-<button id="out" class="del"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
-<section class="card"><h2><i class="fa-solid fa-square-plus"></i> New pack</h2><input id="name" placeholder="Pack name" maxlength="60"><input id="by" placeholder="Contributor name (optional)" maxlength="40">
-<select id="cat"><option>Cinema<option>Funny<option>Festival<option>Love<option>Greetings<option>Friends<option>Tamil<option>Spicy<option>Other</select>
-<p>3 to 30 pictures, or 3 to 30 GIFs. You can choose several times.</p>
-<label class="pick"><i class="fa-solid fa-images"></i> Choose files<input id="files" type="file" accept="image/*" multiple hidden></label>
-<div id="preview" class="grid"></div><button id="pub"><i class="fa-solid fa-cloud-arrow-up"></i> Publish pack</button></section>
-<h2><i class="fa-solid fa-layer-group"></i> Published packs</h2><div id="list"></div></div>
-<p id="msg" class="msg" role="status" hidden></p>
-</div></main>
+:root{color-scheme:light dark;--bg:#f3f6fe;--card:#fff;--tx:#060e3c;--line:#cbd8f5;--b:#0a58e6;--r:#b3172b}
+@media(prefers-color-scheme:dark){:root{--bg:#080c1f;--card:#121937;--tx:#e8edff;--line:#28356b}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#060e3c;color:#fff}
+header h1{flex:1;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{opacity:.8}
+main{max-width:640px;margin:auto;padding:12px 12px 100px}
+input,select{width:100%;min-height:48px;padding:10px 14px;margin:5px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.go{display:flex;width:100%;gap:8px;align-items:center;justify-content:center;min-height:50px;margin:8px 0;border-radius:14px;background:var(--b);color:#fff;font-weight:700}.red{background:var(--r);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.chips button{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card)}.chips .on{background:var(--b);color:#fff}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:8px 10px;cursor:pointer}
+.row img{width:54px;height:54px;object-fit:contain}.row span{flex:1;min-width:0}.row small{display:block;opacity:.7}
+.grip{touch-action:none;padding:16px 12px;cursor:grab}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.cell{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;-webkit-user-select:none;user-select:none}
+.cell img{display:block;width:100%;aspect-ratio:1;object-fit:contain;pointer-events:none}.cell i{position:absolute;top:6px;right:8px;color:#e9a800}
+.arr .cell{touch-action:none;outline:2px dashed var(--b)}.drag{opacity:.45}
+nav{position:fixed;z-index:2;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:9px;font-size:13px}nav i{display:block;font-size:20px;margin-bottom:3px}nav .on{color:var(--b);font-weight:700}
+dialog{width:100%;max-width:640px;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:16px;background:var(--card);color:var(--tx)}dialog::backdrop{background:#0008}
+#toast{position:fixed;z-index:3;left:12px;right:12px;bottom:84px;max-width:616px;margin:auto;padding:14px 16px;border-radius:14px;background:#08703c;color:#fff}#toast.bad{background:var(--r)}
+</style></head><body>
+<header><button id="back" aria-label="Back" hidden><i class="fa-solid fa-arrow-left"></i></button><h1 id="title">Sticker admin</h1><small id="sync" role="status"></small></header>
+<main></main><nav hidden></nav><dialog></dialog><div id="toast" role="alert" hidden></div>
 <script src="webp.js"></script><script>
-const REPO='intekstore/wpstickers', BRANCH='main', $=id=>document.getElementById(id);
-localStorage.removeItem('t');sessionStorage.removeItem('t');
-let token=sessionStorage.adm||localStorage.adm||'', sha=BRANCH, chosen=[]; const open_=new Set();
-const say=m=>{$('msg').textContent=m;$('msg').hidden=!m};
 async function gh(path,body,method,raw){
   const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{method:method||(body?'POST':'GET'),cache:'no-store',
     headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},body:body&&JSON.stringify(body)});
   if(!r.ok){const e=Error(`GitHub ${r.status}: ${(await r.json().catch(()=>({}))).message||''}`);e.status=r.status;throw e}
   return r.json()}
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
-// One commit for everything, so packs.json and images never get out of step
-async function commit(message,change){
-  const head=(await gh('/git/ref/heads/'+BRANCH)).object.sha, base=(await gh('/git/commits/'+head)).tree.sha;
-  const packs=await gh('/contents/packs.json?ref='+head,null,null,true).catch(e=>{if(e.status===404)return [];throw e});
-  const {next,files}=await change(packs), tree=[];
-  for(const f of files)tree.push({path:f.path,mode:'100644',type:'blob',sha:f.data?(await gh('/git/blobs',{content:b64(f.data),encoding:'base64'})).sha:null});
-  tree.push({path:'packs.json',mode:'100644',type:'blob',content:JSON.stringify(next,null,1)});
-  const t=await gh('/git/trees',{base_tree:base,tree}), c=await gh('/git/commits',{message,tree:t.sha,parents:[head]});
-  await gh('/git/refs/heads/'+BRANCH,{sha:c.sha},'PATCH');sha=c.sha;return next}
 function draw(src,w,h,size,margin){
   const c=Object.assign(document.createElement('canvas'),{width:size,height:size}),r=(size-2*margin)/Math.max(w,h);
   c.getContext('2d').drawImage(src,(size-w*r)/2,(size-h*r)/2,w*r,h*r);return c}
@@ -80,85 +62,139 @@ async function animated(file){
     if(frames.length<2)break;
     const data=animatedWebp(frames,512);if(data.length<500000)return {data,tray}}
   throw Error(file.name+' is still over 500 KB')}
-const url=(p,f)=>`https://raw.githubusercontent.com/${REPO}/${sha}/packs/${p.id}/${f}`;
-const tag=(t,p={})=>Object.assign(document.createElement(t),p);
-function btn(icon,label,onclick,cls=''){const b=tag('button',{type:'button',onclick,className:cls,title:label});b.setAttribute('aria-label',label);b.append(tag('i',{className:'fa-solid fa-'+icon}));return b}
-const text=(b,t)=>{b.append(' '+t);return b};
+const REPO='intekstore/wpstickers',BRANCH='main';
+const DEFAULT=['Cinema','Funny','Love','Friends','Family','Tamil','Greetings','Good Morning','Good Night','Birthday','Festival','Devotional','Motivation','Reactions','Memes','Kids','Animals','Food','Cricket','Sports','Music','Travel','Work','School','Sad','Angry','Spicy','Other'];
+localStorage.removeItem('t');sessionStorage.removeItem('t');
+let token=sessionStorage.adm||localStorage.adm||'',sha,S,filter='All',query='',arranging=false,busyText='',pending=0,epoch=0,chain=Promise.resolve();
+let draft={name:'',by:'',cat:'Cinema',files:[]};
+const cache=new Map(),main=document.querySelector('main'),nav=document.querySelector('nav'),dlg=document.querySelector('dialog'),$=id=>document.getElementById(id);
+function h(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e}
+const icon=n=>h('i',{className:'fa-solid fa-'+n});
+const button=(ic,label,onclick,cls='go')=>h('button',{type:'button',className:cls,onclick},icon(ic),' '+label);
+let timer;function toast(m,bad){const t=$('toast');t.textContent=m;t.className=bad?'bad':'';t.hidden=false;clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,bad?7000:2500)}
+$('toast').onclick=()=>$('toast').hidden=true;
+function sheet(title,actions){dlg.replaceChildren(h('b',{},title),...actions.map(([ic,label,fn,cls])=>button(ic,label,()=>{dlg.close();fn&&fn()},'go '+(cls||''))),button('xmark','Cancel',()=>dlg.close(),''));dlg.showModal()}
+const sure=(q,label,fn)=>sheet(q,[['trash',label,fn,'red']]);
+function sync(){$('sync').textContent=busyText||(pending?'Uploading…':'')}
+onbeforeunload=e=>{if(pending||busyText)e.preventDefault()};
+const src=path=>cache.get(path)||`https://raw.githubusercontent.com/${REPO}/${sha}/${path}`;
+const pic=(p,f)=>src(`packs/${p.id}/${f}`);
 const cover=p=>(p.featured||[])[0]||p.files[0];
-async function trayFrom(src){const i=await createImageBitmap(src instanceof Blob?src:await(await fetch(src)).blob());return blob(draw(i,i.width,i.height,96,2),'image/png')}
-async function save(id,edit){
-  say('Saving…');
-  list(await commit('Edit pack '+id,async all=>{const p=all.find(x=>x.id===id);if(!p)throw Error('Pack no longer exists');
-    const before=cover(p), files=await edit(p);p.featured=(p.featured||[]).filter(f=>p.files.includes(f));p.version=String(Date.now());
-    if(cover(p)!==before){const n=files.find(f=>f.path.endsWith('/'+cover(p))&&f.data);
-      files.push({path:`packs/${id}/tray.png`,data:await trayFrom(n?new Blob([n.data],{type:'image/webp'}):url(p,cover(p)))})}
-    return {next:all,files}}));say('Saved. The site updates in a minute or two.')}
-function choose(accept,multiple,done){const i=tag('input',{type:'file',accept,multiple});i.onchange=()=>i.files.length&&busy(()=>done([...i.files]));i.click()}
-async function make(p,file){
-  if((file.type==='image/gif')!==!!p.anim)throw Error(p.anim?'This is an animated pack: choose GIFs only':'This is a still pack: choose pictures, not GIFs');
-  return p.anim?animated(file):still(file)}
-const nextName=p=>`s${Math.max(...p.files.map(f=>+f.match(/\d+/)[0]))+1}.webp`;
-// Several files go up in one commit
-async function add(p,files){
-  if(p.files.length+files.length>30)throw Error(`You can add ${30-p.files.length} more`);
-  const out=[];for(const [i,f] of files.entries()){say(`Converting ${i+1} of ${files.length}…`);
-    const made=await make(p,f),name=nextName(p);p.files.push(name);out.push({path:`packs/${p.id}/${name}`,data:made.data})}
-  return out}
-async function replace(p,file,old){
-  const made=await make(p,file),name=nextName(p);p.files=p.files.map(f=>f===old?name:f);p.featured=(p.featured||[]).map(f=>f===old?name:f);
-  return [{path:`packs/${p.id}/${name}`,data:made.data},{path:`packs/${p.id}/${old}`}]}
-const types=p=>p.anim?'image/gif':'image/png,image/jpeg,image/webp';
-function editor(p){
-  const box=tag('div'),name=tag('input',{value:p.name,maxLength:60}),by=tag('input',{value:p.by||'',placeholder:'Contributor name',maxLength:40}),cat=$('cat').cloneNode(true);
-  cat.id='';if(![...cat.options].some(o=>o.value===p.cat))cat.add(new Option(p.cat));cat.value=p.cat;
-  const grid=tag('div',{className:'grid'});
-  grid.append(...p.files.map(f=>{const cell=tag('div',{className:'cell'}),star=(p.featured||[]).includes(f);
-    const s=btn('star',star?'Remove from featured':'Feature',()=>busy(()=>save(p.id,q=>{const x=q.featured||[];
-      if(!x.includes(f)&&x.length>=4)throw Error('Up to 4 featured stickers');q.featured=x.includes(f)?x.filter(y=>y!==f):[...x,f];return []})));
-    if(star)s.style.color='#ffc83d';
-    cell.append(tag('img',{src:url(p,f),alt:'Sticker'}),s,
-      btn('arrows-rotate','Replace',()=>choose(types(p),false,fs=>save(p.id,q=>replace(q,fs[0],f)))),
-      btn('trash','Remove',()=>confirm('Remove this sticker?')&&busy(()=>save(p.id,q=>{
-        if(q.files.length<=3)throw Error('A pack needs at least 3 stickers');q.files=q.files.filter(y=>y!==f);return [{path:`packs/${q.id}/${f}`}]})),'del'));
-    return cell}));
-  const more=text(btn('images','Add stickers',()=>choose(types(p),true,fs=>save(p.id,q=>add(q,fs)))),'Add stickers');more.disabled=p.files.length>=30;
-  box.append(name,by,cat,
-    text(btn('floppy-disk','Save details',()=>busy(()=>save(p.id,q=>{if(!name.value.trim())throw Error('Enter a pack name');q.name=name.value.trim();q.by=by.value.trim();q.cat=cat.value;return []}))),'Save details'),
-    more,
-    text(btn('trash','Delete pack',()=>confirm(`Delete “${p.name}”?`)&&busy(async()=>{
-      list(await commit('Delete pack '+p.id,all=>({next:all.filter(x=>x.id!==p.id),files:[...p.files,'tray.png'].map(f=>({path:`packs/${p.id}/${f}`}))})));say('Deleted.')}),'del'),'Delete pack'),grid);
-  return box}
-function list(packs){
-  $('list').replaceChildren(...packs.slice().reverse().map(p=>{
-    const d=tag('details',{className:'card',open:open_.has(p.id)}),head=tag('summary');
-    head.append(tag('img',{src:url(p,cover(p)),alt:''}),`${p.name} · ${p.cat} · ${p.files.length}${p.anim?' · Animated':''}`);d.append(head);
-    const fill=()=>{if(d.open&&d.children.length<2)d.append(editor(p))};
-    d.ontoggle=()=>{d.open?open_.add(p.id):open_.delete(p.id);fill()};fill();return d}));
-  if(!packs.length)$('list').textContent='No packs yet.'}
-function preview(){
-  $('preview').replaceChildren(...chosen.map((f,i)=>{const c=tag('div',{className:'cell'}),src=URL.createObjectURL(f);
-    c.append(tag('img',{src,alt:f.name,onload:()=>URL.revokeObjectURL(src)}),btn('xmark','Remove',()=>{chosen.splice(i,1);preview()},'del'));return c}))}
-async function busy(job){document.querySelectorAll('.adm button').forEach(b=>b.disabled=true);
-  try{await job()}catch(e){say(e.message)}document.querySelectorAll('.adm button').forEach(b=>b.disabled=false)}
+const read=(file,ref)=>gh(`/contents/${file}?ref=${ref}`,null,null,true).catch(e=>{if(e.status===404)return null;throw e});
+async function state(ref){const packs=await read('packs.json',ref)||[],cats=await read('categories.json',ref)||DEFAULT;
+  return {packs,cats:[...new Set([...cats,...packs.map(p=>p.cat)])]}}
+async function load(){sha=(await gh('/git/ref/heads/'+BRANCH)).object.sha;S=await state(sha);cache.clear();render()}
+async function trayFrom(u){const i=await createImageBitmap(await(await fetch(u)).blob());return blob(draw(i,i.width,i.height,96,2),'image/png')}
+async function commit(message,change){
+  for(let attempt=1;;attempt++){
+    const head=(await gh('/git/ref/heads/'+BRANCH)).object.sha,base=(await gh('/git/commits/'+head)).tree.sha;
+    const next=await state(head),covers=new Map(next.packs.map(p=>[p.id,cover(p)])),files=change(next),tree=[];
+    for(const p of next.packs)if(covers.has(p.id)&&covers.get(p.id)!==cover(p))files.push({path:`packs/${p.id}/tray.png`,data:await trayFrom(pic(p,cover(p)))});
+    for(let i=0;i<files.length;i+=4)tree.push(...await Promise.all(files.slice(i,i+4).map(async f=>({path:f.path,mode:'100644',type:'blob',
+      sha:f.data?(await gh('/git/blobs',{content:b64(f.data),encoding:'base64'})).sha:null}))));
+    for(const [path,value] of [['packs.json',next.packs],['categories.json',next.cats]])tree.push({path,mode:'100644',type:'blob',content:JSON.stringify(value,null,1)});
+    const t=await gh('/git/trees',{base_tree:base,tree}),c=await gh('/git/commits',{message,tree:t.sha,parents:[head]});
+    try{await gh('/git/refs/heads/'+BRANCH,{sha:c.sha},'PATCH');return}catch(e){if(e.status!==422||attempt>2)throw e}
+  }}
+// Screen changes at once; uploads run one after another in the background
+function run(message,change,done,failed){
+  const next=structuredClone(S);let files;
+  try{files=change(next)}catch(e){toast(e.message,true);return false}
+  for(const f of files)if(f.data)cache.set(f.path,URL.createObjectURL(new Blob([f.data],{type:'image/webp'})));
+  S=next;pending++;sync();render();const mine=epoch;
+  chain=chain.then(async()=>{
+    if(mine!==epoch)return failed&&failed();
+    try{await commit(message,change);toast(done)}
+    catch(e){epoch++;toast('Not saved: '+e.message,true);await load().catch(()=>{});failed&&failed()}
+  }).finally(()=>{pending--;sync()});
+  return true}
+const find=(s,id)=>{const p=s.packs.find(x=>x.id===id);if(!p)throw Error('Pack no longer exists');return p};
+const edit=(id,fn,done='Saved')=>run('Edit pack '+id,s=>{const p=find(s,id),out=fn(p)||[];p.featured=(p.featured||[]).filter(f=>p.files.includes(f));p.version=String(Date.now());return out},done);
+async function work(job){if(busyText)return toast('Wait for the current files to finish',true);
+  try{await job()}catch(e){toast(e.message,true)}busyText='';sync()}
+async function convert(files,anim){const out=[];for(const [i,f] of files.entries()){busyText=`Converting ${i+1}/${files.length}`;sync();
+  if((f.type==='image/gif')!==anim)throw Error(anim?'Choose GIFs only for this pack':'Choose pictures only, not GIFs');
+  out.push(await(anim?animated(f):still(f)))}return out}
+function choose(p,multiple,done){const i=h('input',{type:'file',multiple,accept:p.anim?'image/gif':'image/png,image/jpeg,image/webp'});
+  i.onchange=()=>work(async()=>done(await convert([...i.files],!!p.anim)));i.click()}
+const nextName=p=>`s${Math.max(0,...p.files.map(f=>+f.match(/\d+/)[0]))+1}.webp`;
+function sortable(box,handle,done){box.onpointerdown=e=>{
+  const grip=e.target.closest(handle);if(!grip)return;const item=grip.closest('[data-k]');let y=e.clientY,moved=false;
+  e.preventDefault();box.setPointerCapture(e.pointerId);item.classList.add('drag');
+  const scroll=setInterval(()=>{if(y<110)scrollBy(0,-12);else if(y>innerHeight-110)scrollBy(0,12)},30);
+  box.onpointermove=m=>{y=m.clientY;const over=document.elementFromPoint(m.clientX,y)?.closest('[data-k]');
+    if(!over||over===item||over.parentNode!==box)return;moved=true;
+    item.compareDocumentPosition(over)&Node.DOCUMENT_POSITION_FOLLOWING?over.after(item):over.before(item)};
+  box.onpointerup=box.onpointercancel=()=>{clearInterval(scroll);box.onpointermove=box.onpointerup=box.onpointercancel=null;item.classList.remove('drag');
+    if(moved){box.dataset.moved=1;done([...box.children].map(c=>c.dataset.k))}}}}
+const sorted=(all,keys,key)=>{const rank=x=>{const i=keys.indexOf(key(x));return i<0?1e6:i};return [...all].sort((a,b)=>rank(a)-rank(b))};
+const select=value=>h('select',{},...S.cats.map(c=>h('option',{selected:c===value},c)));
+function packsView(){
+  const list=h('div'),search=h('input',{type:'search',placeholder:'Search packs',value:query});
+  const fill=()=>{const free=filter==='All'&&!query;
+    list.replaceChildren(...[...S.packs].reverse().filter(p=>(filter==='All'||p.cat===filter)&&p.name.toLowerCase().includes(query.toLowerCase())).map(p=>{
+      const row=h('div',{className:'row',onclick:e=>{if(!e.target.closest('.grip'))location.hash=p.id}},h('img',{src:pic(p,cover(p)),alt:'',loading:'lazy'}),
+        h('span',{},h('b',{},p.name),h('small',{},`${p.cat}, ${p.files.length} stickers${p.anim?', animated':''}`)),free&&h('span',{className:'grip',style:'flex:none',ariaLabel:'Drag to reorder'},icon('grip-lines')));
+      row.dataset.k=p.id;return row}));
+    if(!list.children.length)list.textContent='No packs here.'};
+  search.oninput=()=>{query=search.value;fill()};fill();
+  sortable(list,'.grip',ids=>run('Reorder packs',s=>{s.packs=sorted(s.packs,[...ids].reverse(),p=>p.id);return []},'Order saved'));
+  const used=['All',...new Set(S.packs.map(p=>p.cat))];
+  return [search,h('div',{className:'chips'},...used.map(c=>h('button',{className:c===filter?'on':'',onclick:()=>{filter=c;render()}},c))),list]}
+function packView(p){
+  const name=h('input',{value:p.name,maxLength:60,ariaLabel:'Pack name'}),by=h('input',{value:p.by||'',placeholder:'Contributor name',maxLength:40}),cat=select(p.cat);
+  const tap=f=>sheet('Sticker',[
+    ['star',(p.featured||[]).includes(f)?'Remove from featured':'Feature',()=>edit(p.id,q=>{const x=q.featured||[];if(!x.includes(f)&&x.length>=4)throw Error('Up to 4 featured stickers');q.featured=x.includes(f)?x.filter(y=>y!==f):[...x,f]})],
+    ['arrows-rotate','Replace',()=>choose(p,false,([m])=>edit(p.id,q=>{const n=nextName(q),swap=x=>x===f?n:x;q.files=q.files.map(swap);q.featured=(q.featured||[]).map(swap);return [{path:`packs/${q.id}/${n}`,data:m.data},{path:`packs/${q.id}/${f}`}]},'Replaced'))],
+    ['trash','Delete sticker',()=>sure('Delete this sticker?','Delete',()=>edit(p.id,q=>{if(q.files.length<=3)throw Error('A pack needs at least 3 stickers');q.files=q.files.filter(y=>y!==f);return [{path:`packs/${q.id}/${f}`}]},'Sticker deleted')),'red']]);
+  const grid=h('div',{className:'grid'+(arranging?' arr':'')},...p.files.map(f=>{const c=h('div',{className:'cell',onclick:()=>arranging||tap(f)},h('img',{src:pic(p,f),alt:'Sticker',loading:'lazy'}),(p.featured||[]).includes(f)&&icon('star'));c.dataset.k=f;return c}));
+  if(arranging)sortable(grid,'.cell',keys=>edit(p.id,q=>{q.files=sorted(q.files,keys,x=>x)},'Order saved'));
+  return [name,by,cat,button('floppy-disk','Save details',()=>edit(p.id,q=>{if(!name.value.trim())throw Error('Enter a pack name');q.name=name.value.trim();q.by=by.value.trim();q.cat=cat.value})),
+    button('images','Add stickers',()=>choose(p,true,made=>edit(p.id,q=>{if(q.files.length+made.length>30)throw Error(`You can add ${30-q.files.length} more`);
+      return made.map(m=>{const n=nextName(q);q.files.push(n);return {path:`packs/${q.id}/${n}`,data:m.data}})},'Stickers added'))),
+    button(arranging?'check':'up-down-left-right',arranging?'Done arranging':'Arrange stickers',()=>{arranging=!arranging;render()}),
+    h('p',{},arranging?'Drag stickers into order.':'Tap a sticker for options.'),grid,
+    button('trash','Delete pack',()=>sure(`Delete “${p.name}”?`,'Delete pack',()=>{if(run('Delete pack '+p.id,s=>{const x=find(s,p.id);s.packs=s.packs.filter(y=>y!==x);return [...x.files,'tray.png'].map(f=>({path:`packs/${x.id}/${f}`}))},'Pack deleted'))location.hash=''}),'go red')]}
+function newView(){
+  const d=draft,name=h('input',{value:d.name,placeholder:'Pack name',maxLength:60,oninput:()=>d.name=name.value}),by=h('input',{value:d.by,placeholder:'Contributor name (optional)',maxLength:40,oninput:()=>d.by=by.value}),cat=select(d.cat);
+  cat.onchange=()=>d.cat=cat.value;
+  const files=h('input',{type:'file',accept:'image/*',multiple:true,hidden:true,onchange:()=>{d.files=[...d.files,...files.files].slice(0,30);render()}});
+  const grid=h('div',{className:'grid'},...d.files.map((f,i)=>{const u=URL.createObjectURL(f);return h('div',{className:'cell',onclick:()=>{d.files.splice(i,1);render()}},h('img',{src:u,alt:f.name,onload:()=>URL.revokeObjectURL(u)}),icon('xmark'))}));
+  const publish=()=>work(async()=>{
+    const gifs=d.files.filter(f=>f.type==='image/gif').length,title=d.name.trim();
+    if(!title||d.files.length<3)throw Error('Enter a name and choose 3 to 30 files');
+    const made=await convert(d.files,gifs>0),id='p'+Date.now(),names=made.map((_,i)=>`s${i+1}.webp`);
+    const pack={id,name:title,cat:d.cat,by:d.by.trim(),version:String(Date.now()),anim:gifs>0,files:names};
+    draft={name:'',by:'',cat:d.cat,files:[]};
+    run('Add pack '+id,s=>{s.packs.push(structuredClone(pack));return [...made.map((m,i)=>({path:`packs/${id}/${names[i]}`,data:m.data})),{path:`packs/${id}/tray.png`,data:made[0].tray}]},'Published. The site updates in a minute or two.',()=>{draft=d;render()});
+    location.hash=''});
+  return [name,by,cat,files,button('images',`Choose files (${d.files.length}/30)`,()=>files.click()),h('p',{},'3 to 30 pictures or GIFs. Tap one to remove it.'),grid,button('cloud-arrow-up','Publish pack',publish)]}
+function catsView(){
+  const input=h('input',{placeholder:'New category name',maxLength:24});
+  const add=()=>{const v=input.value.trim();run('Add category',s=>{if(!v)throw Error('Enter a category name');if(s.cats.some(c=>c.toLowerCase()===v.toLowerCase()))throw Error('That category already exists');s.cats.push(v);return []},'Category added')};
+  input.onkeydown=e=>{if(e.key==='Enter')add()};
+  return [input,button('plus','Add category',add),...S.cats.map(c=>{const n=S.packs.filter(p=>p.cat===c).length;
+    return h('div',{className:'row'},h('span',{},c,h('small',{},n+' packs')),!n&&h('button',{ariaLabel:'Delete '+c,className:'grip',onclick:()=>sure(`Delete category “${c}”?`,'Delete',()=>run('Delete category',s=>{if(s.packs.some(p=>p.cat===c))throw Error('Category is in use');s.cats=s.cats.filter(x=>x!==c);return []},'Category deleted'))},icon('trash')))})]}
+function render(){
+  if(!S)return;const at=location.hash.slice(1),p=S.packs.find(x=>x.id===at),view=p?'pack':at==='new'||at==='cats'?at:'';
+  $('title').textContent=p?p.name:view==='new'?'New pack':view==='cats'?'Categories':`Packs (${S.packs.length})`;
+  $('back').hidden=!p;nav.hidden=!!p;
+  main.replaceChildren(...p?packView(p):view==='new'?newView():view==='cats'?catsView():packsView());
+  const tab=(ic,label,key,fn)=>h('button',{className:key===view?'on':'',onclick:fn||(()=>location.hash=key)},icon(ic),label);
+  nav.replaceChildren(tab('layer-group','Packs',''),tab('circle-plus','New','new'),tab('tags','Categories','cats'),
+    tab('right-from-bracket','Sign out','x',()=>sheet(pending?'Uploads are still running':'Sign out?',[['right-from-bracket','Sign out',()=>{leave();location.reload()},'red']])))}
+onhashchange=()=>{arranging=false;scrollTo(0,0);render()};
+$('back').onclick=()=>location.hash='';
 const leave=()=>{sessionStorage.removeItem('adm');localStorage.removeItem('adm');token=''};
-const enter=keep=>busy(async()=>{
-  try{const repo=await gh('');if(!repo.permissions?.push)throw Object.assign(Error(),{status:403});}
-  catch(e){const wrong=[401,403,404].includes(e.status)||!/^[\x21-\x7e]+$/.test(token);
-    if(wrong){leave();throw Error('Username or password is incorrect')}throw Error('Could not reach the server. Try again.')}
-  sessionStorage.adm=token;if(keep)localStorage.adm=token;
-  sha=(await gh('/git/ref/heads/'+BRANCH)).object.sha;list(await gh('/contents/packs.json?ref='+sha,null,null,true).catch(e=>{if(e.status===404)return [];throw e}));
-  $('login').hidden=true;$('panel').hidden=false;say('')});
-$('login').onsubmit=e=>{e.preventDefault();token=$('token').value.trim();$('token').value='';enter($('keep').checked)};
-$('out').onclick=()=>{leave();location.reload()};
-$('files').onchange=()=>{chosen=[...chosen,...$('files').files].slice(0,30);$('files').value='';preview()};
-$('pub').onclick=()=>busy(async()=>{
-  const name=$('name').value.trim(),gifs=chosen.filter(f=>f.type==='image/gif').length;
-  if(!name||chosen.length<3||chosen.length>30)throw Error('Enter a name and choose 3 to 30 files');
-  if(gifs&&gifs<chosen.length)throw Error('Use only GIFs or only still pictures in one pack');
-  const made=[];for(const [i,f] of chosen.entries()){say(`Converting ${i+1} of ${chosen.length}…`);made.push(await(gifs?animated(f):still(f)))}
-  say('Uploading…');const id='p'+Date.now(),files=made.map((_,i)=>`s${i+1}.webp`);
-  const pack={id,name,cat:$('cat').value,by:$('by').value.trim(),version:String(Date.now()),anim:gifs>0,files};
-  list(await commit('Add pack '+id,all=>({next:[...all,pack],files:[...made.map((m,i)=>({path:`packs/${id}/${files[i]}`,data:m.data})),{path:`packs/${id}/tray.png`,data:made[0].tray}]})));
-  $('name').value='';chosen=[];preview();say('Published. The site updates in a minute or two.')});
-if(token)enter();
-</script><script src="/assets/site.js"></script></body></html>
+function login(){
+  const user=h('input',{placeholder:'Username',autocomplete:'username',required:true}),pass=h('input',{type:'password',placeholder:'Password',autocomplete:'current-password',required:true}),
+    keep=h('input',{type:'checkbox',style:'width:auto;min-height:0'}),go=h('button',{className:'go'},'Sign in');
+  main.replaceChildren(h('form',{onsubmit:async e=>{e.preventDefault();token=pass.value.trim();go.disabled=true;await enter(keep.checked);go.disabled=false}},user,pass,h('label',{},keep,' Keep me signed in'),go))}
+async function enter(keep){
+  busyText='Loading…';sync();
+  try{const repo=await gh('');if(!repo.permissions?.push)throw Object.assign(Error(),{status:403});
+    sessionStorage.adm=token;if(keep)localStorage.adm=token;await load()}
+  catch(e){if([401,403,404].includes(e.status)||!/^[\x21-\x7e]+$/.test(token)){leave();toast('Username or password is incorrect',true)}else toast('Could not reach the server. Try again.',true);login()}
+  busyText='';sync()}
+token?enter():login();
+</script></body></html>
