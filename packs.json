@@ -34,7 +34,7 @@
   "name": "Vadivelu 2",
   "cat": "Funny",
   "by": "Dhanush",
-  "version": "1798456760944",
+  "version": "1798456774643",
   "anim": false,
   "files": [
    "s1.webp",
@@ -43,7 +43,8 @@
    "s4.webp",
    "s6.webp",
    "s7.webp",
-   "s8.webp"
+   "s8.webp",
+   "s9.webp"
   ],
   "featured": []
  }
