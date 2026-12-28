@@ -59,7 +59,7 @@
   "name": "Dialogues",
   "cat": "Funny",
   "by": "Tulasi",
-  "version": "1798463030570",
+  "version": "1798468322798",
   "anim": false,
   "files": [
    "s1.webp",
@@ -75,8 +75,11 @@
    "s11.webp",
    "s12.webp",
    "s13.webp",
-   "s14.webp"
-  ]
+   "s14.webp",
+   "s15.webp",
+   "s16.webp"
+  ],
+  "featured": []
  },
  {
   "id": "p1798463447773",
