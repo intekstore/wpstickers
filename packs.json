@@ -297,7 +297,7 @@
   "name": "Love 1",
   "cat": "Love",
   "by": "Velu",
-  "version": "1798471025930",
+  "version": "1798471085336",
   "anim": false,
   "files": [
    "s1.webp",
@@ -324,6 +324,9 @@
    "s22.webp",
    "s23.webp",
    "s24.webp",
+   "s25.webp"
+  ],
+  "featured": [
    "s25.webp"
   ]
  }
