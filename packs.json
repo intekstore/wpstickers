@@ -258,9 +258,9 @@
  {
   "id": "p1798477331722",
   "name": "Tamil Macha 2",
-  "cat": "Other",
+  "cat": "Tamil",
   "by": "Dhanush",
-  "version": "1798477331726",
+  "version": "1798477659477",
   "anim": false,
   "files": [
    "s1.webp",
@@ -293,6 +293,7 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  }
 ]
