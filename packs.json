@@ -144,7 +144,7 @@
   "name": "Love",
   "cat": "Love",
   "by": "",
-  "version": "1798469449952",
+  "version": "1798469476656",
   "anim": false,
   "files": [
    "s1.webp",
@@ -174,7 +174,8 @@
    "s25.webp"
   ],
   "featured": [
-   "s11.webp"
+   "s11.webp",
+   "s1.webp"
   ]
  }
 ]
