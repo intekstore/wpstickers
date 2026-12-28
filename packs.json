@@ -4,12 +4,14 @@
   "name": "Vadivelu 1",
   "cat": "Funny",
   "by": "",
-  "version": "1798428674986",
+  "version": "1798440206011",
   "anim": true,
   "files": [
    "s1.webp",
    "s2.webp",
-   "s3.webp"
-  ]
+   "s3.webp",
+   "s4.webp"
+  ],
+  "featured": []
  }
 ]
