@@ -497,7 +497,7 @@
   "name": "Mass Punch Dialogues",
   "cat": "Tamil",
   "by": "",
-  "version": "1798491463043",
+  "version": "1798491869872",
   "anim": false,
   "files": [
    "s1.webp",
@@ -519,12 +519,9 @@
    "s17.webp",
    "s18.webp",
    "s19.webp",
-   "s20.webp",
-   "s21.webp"
+   "s20.webp"
   ],
-  "featured": [
-   "s21.webp"
-  ]
+  "featured": []
  },
  {
   "id": "p1798491852016",
