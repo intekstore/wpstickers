@@ -1,28 +1,52 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stickers admin</title><link rel="stylesheet" href="style.css">
-<header><h1>Stickers admin</h1><a class="btn light" href="./">View site</a></header>
-<main>
-<section class="card" id="login"><h3>Sign in</h3>
-<input id="token" type="password" placeholder="Access token"><label><input id="keep" type="checkbox" style="width:auto"> Keep me signed in on this device</label><br><button id="in">Sign in</button></section>
-<div id="panel" hidden><section class="card"><h3>New pack</h3><input id="name" placeholder="Pack name" maxlength="60"><input id="by" placeholder="Contributor name (optional)" maxlength="40">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stickers admin | intekstore</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#060E3C">
+<link rel="icon" href="/wpstickers/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.adm .card{border:1px solid #8884;border-radius:16px;padding:18px;margin:14px 0}
+.adm input:not([type=checkbox]):not([type=file]),.adm select{display:block;width:100%;box-sizing:border-box;padding:11px 12px;margin:6px 0;border:1px solid #8888;border-radius:10px;font:inherit;background:transparent;color:inherit}
+.adm select option{color:#111}
+.adm button,.adm .pick{display:inline-flex;gap:8px;align-items:center;justify-content:center;background:#060E3C;color:#fff;border:1px solid #ffffff40;border-radius:10px;padding:10px 16px;margin:4px 4px 4px 0;font:inherit;cursor:pointer}
+.adm button.del{background:#b3172b}.adm button:disabled{opacity:.5}
+.adm .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.adm .cell{border:1px solid #8884;border-radius:12px;padding:8px;text-align:center;background:#8881}
+.adm .cell img{width:100%;aspect-ratio:1;object-fit:contain}.adm .cell button{padding:7px 10px;margin:2px}
+.adm summary{display:flex;gap:12px;align-items:center;cursor:pointer}.adm summary img{width:56px;height:56px;object-fit:contain}
+.adm .msg{position:sticky;bottom:10px;background:#060E3C;color:#fff;border:1px solid #ffffff40;border-radius:12px;padding:12px 16px}
+</style></head>
+<body data-repo="wpstickers" data-page="admin"><main class="adm">
+<div class="hero"><div class="wrap"><h1><i class="fa-solid fa-screwdriver-wrench"></i> Sticker admin</h1><p class="lead">Manage sticker packs.</p></div></div>
+<div class="wrap sec">
+<form class="card" id="login"><h2><i class="fa-solid fa-lock"></i> Sign in</h2>
+<input id="user" placeholder="Username" autocomplete="username" required>
+<input id="token" type="password" placeholder="Password" autocomplete="current-password" required>
+<label><input id="keep" type="checkbox"> Keep me signed in</label><br><button><i class="fa-solid fa-right-to-bracket"></i> Sign in</button></form>
+<div id="panel" hidden>
+<button id="out" class="del"><i class="fa-solid fa-right-from-bracket"></i> Sign out</button>
+<section class="card"><h2><i class="fa-solid fa-square-plus"></i> New pack</h2><input id="name" placeholder="Pack name" maxlength="60"><input id="by" placeholder="Contributor name (optional)" maxlength="40">
 <select id="cat"><option>Funny<option>Festival<option>Love<option>Greetings<option>Friends<option>Other</select>
-<p>3 to 30 pictures, or 3 to 30 GIFs (not mixed).</p><input id="files" type="file" accept="image/*" multiple><button id="pub">Publish pack</button></section>
-<section class="card"><h3>Published packs</h3><div id="list"></div></section><button id="out" class="del">Sign out</button></div>
-<p id="msg" role="status"></p>
-</main><script src="webp.js"></script><script>
+<p>3 to 30 pictures, or 3 to 30 GIFs. You can choose several times.</p>
+<label class="pick"><i class="fa-solid fa-images"></i> Choose files<input id="files" type="file" accept="image/*" multiple hidden></label>
+<div id="preview" class="grid"></div><button id="pub"><i class="fa-solid fa-cloud-arrow-up"></i> Publish pack</button></section>
+<h2><i class="fa-solid fa-layer-group"></i> Published packs</h2><div id="list"></div></div>
+<p id="msg" class="msg" role="status" hidden></p>
+</div></main>
+<script src="/assets/site.js"></script><script src="webp.js"></script><script>
 const REPO='intekstore/wpstickers', BRANCH='main', $=id=>document.getElementById(id);
-let token=sessionStorage.t||localStorage.t||'', sha=BRANCH; const open_=new Set();
-const say=m=>$('msg').textContent=m;
+let token=sessionStorage.t||localStorage.t||'', sha=BRANCH, chosen=[]; const open_=new Set();
+const say=m=>{$('msg').textContent=m;$('msg').hidden=!m};
 async function gh(path,body,method,raw){
   const r=await fetch(`https://api.github.com/repos/${REPO}${path}`,{method:method||(body?'POST':'GET'),cache:'no-store',
     headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},body:body&&JSON.stringify(body)});
-  if(!r.ok)throw Error(`GitHub ${r.status}: ${(await r.json().catch(()=>({}))).message||''}`);
+  if(!r.ok){const e=Error(`GitHub ${r.status}: ${(await r.json().catch(()=>({}))).message||''}`);e.status=r.status;throw e}
   return r.json()}
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
 // One commit for everything, so packs.json and images never get out of step
 async function commit(message,change){
   const head=(await gh('/git/ref/heads/'+BRANCH)).object.sha, base=(await gh('/git/commits/'+head)).tree.sha;
-  const packs=await gh('/contents/packs.json?ref='+head,null,null,true);
+  const packs=await gh('/contents/packs.json?ref='+head,null,null,true).catch(e=>{if(e.status===404)return [];throw e});
   const {next,files}=await change(packs), tree=[];
   for(const f of files)tree.push({path:f.path,mode:'100644',type:'blob',sha:f.data?(await gh('/git/blobs',{content:b64(f.data),encoding:'base64'})).sha:null});
   tree.push({path:'packs.json',mode:'100644',type:'blob',content:JSON.stringify(next,null,1)});
@@ -56,9 +80,10 @@ async function animated(file){
   throw Error(file.name+' is still over 500 KB')}
 const url=(p,f)=>`https://raw.githubusercontent.com/${REPO}/${sha}/packs/${p.id}/${f}`;
 const tag=(t,p={})=>Object.assign(document.createElement(t),p);
+function btn(icon,label,onclick,cls=''){const b=tag('button',{type:'button',onclick,className:cls,title:label});b.setAttribute('aria-label',label);b.append(tag('i',{className:'fa-solid fa-'+icon}));return b}
+const text=(b,t)=>{b.append(' '+t);return b};
 const cover=p=>(p.featured||[])[0]||p.files[0];
 async function trayFrom(src){const i=await createImageBitmap(src instanceof Blob?src:await(await fetch(src)).blob());return blob(draw(i,i.width,i.height,96,2),'image/png')}
-// Edits one pack in a single commit. edit() changes the pack and returns files to add or delete
 async function save(id,edit){
   say('Saving…');
   list(await commit('Edit pack '+id,async all=>{const p=all.find(x=>x.id===id);if(!p)throw Error('Pack no longer exists');
@@ -66,54 +91,72 @@ async function save(id,edit){
     if(cover(p)!==before){const n=files.find(f=>f.path.endsWith('/'+cover(p))&&f.data);
       files.push({path:`packs/${id}/tray.png`,data:await trayFrom(n?new Blob([n.data],{type:'image/webp'}):url(p,cover(p)))})}
     return {next:all,files}}));say('Saved. The site updates in a minute or two.')}
-function choose(accept,done){const i=tag('input',{type:'file',accept});i.onchange=()=>i.files[0]&&busy(()=>done(i.files[0]));i.click()}
-// New images always get a new file name, so the app never shows a stale copy
-async function upload(p,file,old){
-  if((file.type==='image/gif')!==!!p.anim)throw Error(p.anim?'This is an animated pack: choose a GIF':'This is a still pack: choose a picture, not a GIF');
-  const made=await(p.anim?animated(file):still(file)), name=`s${Math.max(...p.files.map(f=>+f.match(/\d+/)[0]))+1}.webp`;
-  const out=[{path:`packs/${p.id}/${name}`,data:made.data}];
-  if(old){p.files=p.files.map(f=>f===old?name:f);p.featured=(p.featured||[]).map(f=>f===old?name:f);out.push({path:`packs/${p.id}/${old}`})}else p.files.push(name);
+function choose(accept,multiple,done){const i=tag('input',{type:'file',accept,multiple});i.onchange=()=>i.files.length&&busy(()=>done([...i.files]));i.click()}
+async function make(p,file){
+  if((file.type==='image/gif')!==!!p.anim)throw Error(p.anim?'This is an animated pack: choose GIFs only':'This is a still pack: choose pictures, not GIFs');
+  return p.anim?animated(file):still(file)}
+const nextName=p=>`s${Math.max(...p.files.map(f=>+f.match(/\d+/)[0]))+1}.webp`;
+// Several files go up in one commit
+async function add(p,files){
+  if(p.files.length+files.length>30)throw Error(`You can add ${30-p.files.length} more`);
+  const out=[];for(const [i,f] of files.entries()){say(`Converting ${i+1} of ${files.length}…`);
+    const made=await make(p,f),name=nextName(p);p.files.push(name);out.push({path:`packs/${p.id}/${name}`,data:made.data})}
   return out}
+async function replace(p,file,old){
+  const made=await make(p,file),name=nextName(p);p.files=p.files.map(f=>f===old?name:f);p.featured=(p.featured||[]).map(f=>f===old?name:f);
+  return [{path:`packs/${p.id}/${name}`,data:made.data},{path:`packs/${p.id}/${old}`}]}
+const types=p=>p.anim?'image/gif':'image/png,image/jpeg,image/webp';
 function editor(p){
   const box=tag('div'),name=tag('input',{value:p.name,maxLength:60}),by=tag('input',{value:p.by||'',placeholder:'Contributor name',maxLength:40}),cat=$('cat').cloneNode(true);
   cat.id='';if(![...cat.options].some(o=>o.value===p.cat))cat.add(new Option(p.cat));cat.value=p.cat;
-  const grid=tag('div');grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px';
-  grid.append(...p.files.map(f=>{const cell=tag('div'),star=(p.featured||[]).includes(f);cell.style.textAlign='center';
-    cell.append(tag('img',{src:url(p,f),alt:'Sticker'}),
-      tag('button',{textContent:star?'★ Featured':'☆ Feature',onclick:()=>busy(()=>save(p.id,q=>{const x=q.featured||[];
-        if(!x.includes(f)&&x.length>=4)throw Error('Up to 4 featured stickers');q.featured=x.includes(f)?x.filter(y=>y!==f):[...x,f];return []}))}),
-      tag('button',{textContent:'Replace',onclick:()=>choose(p.anim?'image/gif':'image/*',file=>save(p.id,q=>upload(q,file,f)))}),
-      tag('button',{textContent:'Remove',className:'del',onclick:()=>confirm('Remove this sticker?')&&busy(()=>save(p.id,q=>{
-        if(q.files.length<=3)throw Error('A pack needs at least 3 stickers');q.files=q.files.filter(y=>y!==f);return [{path:`packs/${q.id}/${f}`}]}))}));
+  const grid=tag('div',{className:'grid'});
+  grid.append(...p.files.map(f=>{const cell=tag('div',{className:'cell'}),star=(p.featured||[]).includes(f);
+    const s=btn('star',star?'Remove from featured':'Feature',()=>busy(()=>save(p.id,q=>{const x=q.featured||[];
+      if(!x.includes(f)&&x.length>=4)throw Error('Up to 4 featured stickers');q.featured=x.includes(f)?x.filter(y=>y!==f):[...x,f];return []})));
+    if(star)s.style.color='#ffc83d';
+    cell.append(tag('img',{src:url(p,f),alt:'Sticker'}),s,
+      btn('arrows-rotate','Replace',()=>choose(types(p),false,fs=>save(p.id,q=>replace(q,fs[0],f)))),
+      btn('trash','Remove',()=>confirm('Remove this sticker?')&&busy(()=>save(p.id,q=>{
+        if(q.files.length<=3)throw Error('A pack needs at least 3 stickers');q.files=q.files.filter(y=>y!==f);return [{path:`packs/${q.id}/${f}`}]})),'del'));
     return cell}));
+  const more=text(btn('images','Add stickers',()=>choose(types(p),true,fs=>save(p.id,q=>add(q,fs)))),'Add stickers');more.disabled=p.files.length>=30;
   box.append(name,by,cat,
-    tag('button',{textContent:'Save details',onclick:()=>busy(()=>save(p.id,q=>{if(!name.value.trim())throw Error('Enter a pack name');q.name=name.value.trim();q.by=by.value.trim();q.cat=cat.value;return []}))}),
-    tag('button',{textContent:'Add sticker',disabled:p.files.length>=30,onclick:()=>choose(p.anim?'image/gif':'image/*',file=>save(p.id,q=>{if(q.files.length>=30)throw Error('A pack holds 30 stickers');return upload(q,file)}))}),
-    tag('button',{textContent:'Delete pack',className:'del',onclick:()=>confirm(`Delete “${p.name}”?`)&&busy(async()=>{
-      list(await commit('Delete pack '+p.id,all=>({next:all.filter(x=>x.id!==p.id),files:[...p.files,'tray.png'].map(f=>({path:`packs/${p.id}/${f}`}))})));say('Deleted.')})}),grid);
+    text(btn('floppy-disk','Save details',()=>busy(()=>save(p.id,q=>{if(!name.value.trim())throw Error('Enter a pack name');q.name=name.value.trim();q.by=by.value.trim();q.cat=cat.value;return []}))),'Save details'),
+    more,
+    text(btn('trash','Delete pack',()=>confirm(`Delete “${p.name}”?`)&&busy(async()=>{
+      list(await commit('Delete pack '+p.id,all=>({next:all.filter(x=>x.id!==p.id),files:[...p.files,'tray.png'].map(f=>({path:`packs/${p.id}/${f}`}))})));say('Deleted.')}),'del'),'Delete pack'),grid);
   return box}
 function list(packs){
   $('list').replaceChildren(...packs.slice().reverse().map(p=>{
-    const d=tag('details',{className:'card',open:open_.has(p.id)}),head=tag('summary'),img=tag('img',{src:url(p,cover(p)),alt:''});
-    img.style.cssText='width:56px;vertical-align:middle;margin-right:8px';head.append(img,`${p.name} · ${p.cat} · ${p.files.length}`);d.append(head);
+    const d=tag('details',{className:'card',open:open_.has(p.id)}),head=tag('summary');
+    head.append(tag('img',{src:url(p,cover(p)),alt:''}),`${p.name} · ${p.cat} · ${p.files.length}${p.anim?' · Animated':''}`);d.append(head);
     const fill=()=>{if(d.open&&d.children.length<2)d.append(editor(p))};
     d.ontoggle=()=>{d.open?open_.add(p.id):open_.delete(p.id);fill()};fill();return d}));
   if(!packs.length)$('list').textContent='No packs yet.'}
-async function busy(job){document.querySelectorAll('button').forEach(b=>b.disabled=true);
-  try{await job()}catch(e){say(e.message)}document.querySelectorAll('button').forEach(b=>b.disabled=false)}
-const enter=()=>busy(async()=>{
-  const repo=await gh('');if(!repo.permissions?.push)throw Error('This token cannot write to the repository');
-  sha=(await gh('/git/ref/heads/'+BRANCH)).object.sha;list(await gh('/contents/packs.json?ref='+sha,null,null,true));$('login').hidden=true;$('panel').hidden=false;say('')});
-$('in').onclick=()=>{token=$('token').value.trim();sessionStorage.t=token;if($('keep').checked)localStorage.t=token;$('token').value='';enter()};
-$('out').onclick=()=>{sessionStorage.removeItem('t');localStorage.removeItem('t');location.reload()};
+function preview(){
+  $('preview').replaceChildren(...chosen.map((f,i)=>{const c=tag('div',{className:'cell'}),src=URL.createObjectURL(f);
+    c.append(tag('img',{src,alt:f.name,onload:()=>URL.revokeObjectURL(src)}),btn('xmark','Remove',()=>{chosen.splice(i,1);preview()},'del'));return c}))}
+async function busy(job){document.querySelectorAll('.adm button').forEach(b=>b.disabled=true);
+  try{await job()}catch(e){say(e.message)}document.querySelectorAll('.adm button').forEach(b=>b.disabled=false)}
+const leave=()=>{sessionStorage.removeItem('t');localStorage.removeItem('t');token=''};
+const enter=keep=>busy(async()=>{
+  try{const repo=await gh('');if(!repo.permissions?.push)throw Object.assign(Error(),{status:403});}
+  catch(e){const wrong=[401,403,404].includes(e.status)||!/^[\x21-\x7e]+$/.test(token);
+    if(wrong){leave();throw Error('Username or password is incorrect')}throw Error('Could not reach the server. Try again.')}
+  sessionStorage.t=token;if(keep)localStorage.t=token;
+  sha=(await gh('/git/ref/heads/'+BRANCH)).object.sha;list(await gh('/contents/packs.json?ref='+sha,null,null,true).catch(e=>{if(e.status===404)return [];throw e}));
+  $('login').hidden=true;$('panel').hidden=false;say('')});
+$('login').onsubmit=e=>{e.preventDefault();token=$('token').value.trim();$('token').value='';enter($('keep').checked)};
+$('out').onclick=()=>{leave();location.reload()};
+$('files').onchange=()=>{chosen=[...chosen,...$('files').files].slice(0,30);$('files').value='';preview()};
 $('pub').onclick=()=>busy(async()=>{
-  const chosen=[...$('files').files],name=$('name').value.trim(),gifs=chosen.filter(f=>f.type==='image/gif').length;
+  const name=$('name').value.trim(),gifs=chosen.filter(f=>f.type==='image/gif').length;
   if(!name||chosen.length<3||chosen.length>30)throw Error('Enter a name and choose 3 to 30 files');
   if(gifs&&gifs<chosen.length)throw Error('Use only GIFs or only still pictures in one pack');
   const made=[];for(const [i,f] of chosen.entries()){say(`Converting ${i+1} of ${chosen.length}…`);made.push(await(gifs?animated(f):still(f)))}
   say('Uploading…');const id='p'+Date.now(),files=made.map((_,i)=>`s${i+1}.webp`);
   const pack={id,name,cat:$('cat').value,by:$('by').value.trim(),version:String(Date.now()),anim:gifs>0,files};
   list(await commit('Add pack '+id,all=>({next:[...all,pack],files:[...made.map((m,i)=>({path:`packs/${id}/${files[i]}`,data:m.data})),{path:`packs/${id}/tray.png`,data:made[0].tray}]})));
-  $('name').value=$('files').value='';say('Published. The site updates in a minute or two.')});
+  $('name').value='';chosen=[];preview();say('Published. The site updates in a minute or two.')});
 if(token)enter();
-</script></html>
+</script></body></html>
