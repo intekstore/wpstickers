@@ -396,9 +396,9 @@
  {
   "id": "p1798480895175",
   "name": "Cute Boy",
-  "cat": "Friends",
+  "cat": "Reactions",
   "by": "Velu",
-  "version": "1798480895179",
+  "version": "1798490637447",
   "anim": false,
   "files": [
    "s1.webp",
@@ -421,7 +421,8 @@
    "s18.webp",
    "s19.webp",
    "s20.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798488990762",
