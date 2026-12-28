@@ -1,36 +1,5 @@
 [
  {
-  "id": "p1798463447773",
-  "name": "Vadivelu 3",
-  "cat": "Funny",
-  "by": "Dhanush",
-  "version": "1798468248694",
-  "anim": true,
-  "files": [
-   "s1.webp",
-   "s2.webp",
-   "s3.webp",
-   "s4.webp",
-   "s5.webp",
-   "s6.webp",
-   "s7.webp",
-   "s8.webp",
-   "s9.webp",
-   "s10.webp",
-   "s11.webp",
-   "s12.webp",
-   "s13.webp",
-   "s14.webp",
-   "s15.webp",
-   "s16.webp",
-   "s17.webp",
-   "s18.webp",
-   "s19.webp",
-   "s20.webp"
-  ],
-  "featured": []
- },
- {
   "id": "p1798468828455",
   "name": "Rajini",
   "cat": "Other",
