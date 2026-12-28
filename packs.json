@@ -396,7 +396,7 @@
   "name": "Tamil Boy",
   "cat": "Tamil",
   "by": "Velu",
-  "version": "1798488990762",
+  "version": "1798489036127",
   "anim": false,
   "files": [
    "s1.webp",
@@ -419,6 +419,9 @@
    "s18.webp",
    "s19.webp",
    "s20.webp",
+   "s21.webp"
+  ],
+  "featured": [
    "s21.webp"
   ]
  }
