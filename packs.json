@@ -259,7 +259,7 @@
   "name": "Cinema Paati",
   "cat": "Other",
   "by": "Velu",
-  "version": "1798470870113",
+  "version": "1798470934168",
   "anim": false,
   "files": [
    "s1.webp",
@@ -286,6 +286,9 @@
    "s22.webp",
    "s23.webp",
    "s24.webp",
+   "s25.webp"
+  ],
+  "featured": [
    "s25.webp"
   ]
  }
