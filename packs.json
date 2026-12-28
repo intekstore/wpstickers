@@ -221,7 +221,7 @@
   "name": "Chennai",
   "cat": "Other",
   "by": "Velu",
-  "version": "1798470659596",
+  "version": "1798470724889",
   "anim": false,
   "files": [
    "s1.webp",
@@ -248,6 +248,9 @@
    "s22.webp",
    "s23.webp",
    "s24.webp",
+   "s25.webp"
+  ],
+  "featured": [
    "s25.webp"
   ]
  }
