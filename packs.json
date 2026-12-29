@@ -553,9 +553,9 @@
  {
   "id": "p1798519002697",
   "name": "Thatha Village",
-  "cat": "Cinema",
+  "cat": "Tamil",
   "by": "",
-  "version": "1798519002699",
+  "version": "1798519541185",
   "anim": false,
   "files": [
    "s1.webp",
@@ -578,7 +578,8 @@
    "s18.webp",
    "s19.webp",
    "s20.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798519523764",
