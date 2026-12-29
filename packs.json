@@ -29,7 +29,7 @@
   "name": "Chennai Slang Cat",
   "cat": "Tamil",
   "by": "Velu",
-  "version": "1798490820285",
+  "version": "1798542337750",
   "anim": false,
   "files": [
    "s1.webp",
@@ -55,12 +55,9 @@
    "s21.webp",
    "s22.webp",
    "s23.webp",
-   "s24.webp",
-   "s25.webp"
+   "s24.webp"
   ],
-  "featured": [
-   "s25.webp"
-  ]
+  "featured": []
  },
  {
   "id": "p1798477331722",
