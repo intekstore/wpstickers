@@ -914,7 +914,7 @@
   "name": "Cook With Comali",
   "cat": "Memes",
   "by": "",
-  "version": "1798571717919",
+  "version": "1798571728592",
   "anim": true,
   "files": [
    "s1.webp",
@@ -924,6 +924,8 @@
    "s5.webp",
    "s6.webp"
   ],
-  "featured": []
+  "featured": [
+   "s4.webp"
+  ]
  }
 ]
