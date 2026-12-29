@@ -646,10 +646,9 @@
   "name": "Friends Fight",
   "cat": "Angry",
   "by": "",
-  "version": "1798520723943",
+  "version": "1798520733944",
   "anim": false,
   "files": [
-   "s10.webp",
    "s11.webp",
    "s12.webp",
    "s13.webp",
