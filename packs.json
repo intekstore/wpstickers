@@ -1007,9 +1007,9 @@
  {
   "id": "p1798639807568",
   "name": "Santhanam",
-  "cat": "Memes",
+  "cat": "Cinema",
   "by": "Palani",
-  "version": "1798639807582",
+  "version": "1798639923697",
   "anim": false,
   "files": [
    "s1.webp",
@@ -1042,6 +1042,7 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  }
 ]
