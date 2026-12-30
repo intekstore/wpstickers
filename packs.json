@@ -982,7 +982,7 @@
   "name": "Kathadi Club",
   "cat": "Memes",
   "by": "Velu",
-  "version": "1798636270266",
+  "version": "1798636371708",
   "anim": true,
   "files": [
    "s1.webp",
@@ -991,7 +991,9 @@
    "s4.webp",
    "s5.webp",
    "s6.webp",
-   "s7.webp"
-  ]
+   "s7.webp",
+   "s8.webp"
+  ],
+  "featured": []
  }
 ]
