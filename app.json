@@ -7,7 +7,7 @@
   [
    "Browse and search",
    "Find packs by name or category.",
-   "icons"
+   "magnifying-glass"
   ],
   [
    "Add to your chat app",
@@ -22,7 +22,7 @@
   [
    "Make your own",
    "Create packs from your pictures, saved on your phone.",
-   "images"
+   "wand-magic-sparkles"
   ],
   [
    "Share your own",
@@ -50,14 +50,6 @@
  ],
  "privacy": [
   [
-   "Advertising",
-   "The Android app shows ads using Google AdMob. Google may collect device information, including the advertising ID, to show and measure ads. See policies.google.com/privacy."
-  ],
-  [
-   "Your own packs",
-   "Packs you make in the app are stored on your phone unless you add or send them to another app."
-  ],
-  [
    "The website",
    "There are no user accounts. GitHub hosts the site and receives normal connection details such as your IP address. A temporary copy of the app and version list is kept in your browser."
   ],
@@ -74,8 +66,8 @@
    "Email us to have a pack removed. Copies others have saved cannot be recalled."
   ],
   [
-   "Admin sign-in",
-   "The admin page keeps the GitHub token in the browser session, or on the device if the administrator chooses."
+   "Packs you make",
+   "Packs you create in the app are saved on your phone."
   ]
  ],
  "terms": [
@@ -92,11 +84,19 @@
    "WhatsApp and Kural have their own terms. intekstore is not affiliated with WhatsApp."
   ]
  ],
- "version": "1.0 (build 2)",
- "screenshots": [
-  "assets/screens/home.png",
-  "assets/screens/pack.png",
-  "assets/screens/create.png"
+ "shots": [
+  [
+   "assets/screens/home.png?v=2",
+   "Home"
+  ],
+  [
+   "assets/screens/pack.png?v=2",
+   "Sticker pack"
+  ],
+  [
+   "assets/screens/create.png?v=2",
+   "Create a pack"
+  ]
  ],
- "poster": "assets/poster.jpg"
+ "shotsNote": "Design mockups with sample data."
 }
