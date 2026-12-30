@@ -1237,7 +1237,7 @@
   "name": "Memes",
   "cat": "Animals",
   "by": "Velu",
-  "version": "1798659465080",
+  "version": "1798659499349",
   "anim": true,
   "files": [
    "s1.webp",
@@ -1245,7 +1245,10 @@
    "s3.webp",
    "s4.webp",
    "s5.webp",
-   "s6.webp"
+   "s6.webp",
+   "s7.webp",
+   "s8.webp",
+   "s9.webp"
   ],
   "featured": []
  }
