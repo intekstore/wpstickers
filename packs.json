@@ -1209,9 +1209,9 @@
  {
   "id": "p1798659268263",
   "name": "New Year 2027",
-  "cat": "Animals",
+  "cat": "Greetings",
   "by": "Palani",
-  "version": "1798659268263",
+  "version": "1798659295727",
   "anim": false,
   "files": [
    "s1.webp",
@@ -1229,6 +1229,7 @@
    "s13.webp",
    "s14.webp",
    "s15.webp"
-  ]
+  ],
+  "featured": []
  }
 ]
