@@ -837,8 +837,8 @@
   "id": "p1798562472970",
   "name": "Curly Girl",
   "cat": "Reactions",
-  "by": "",
-  "version": "1798562472972",
+  "by": "Palani",
+  "version": "1798639142892",
   "anim": false,
   "files": [
    "s1.webp",
@@ -871,7 +871,8 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798562827666",
