@@ -943,9 +943,9 @@
  {
   "id": "p1798635873941",
   "name": "Vivek",
-  "cat": "Reactions",
+  "cat": "Cinema",
   "by": "Velu",
-  "version": "1798635873943",
+  "version": "1798639942670",
   "anim": false,
   "files": [
    "s1.webp",
@@ -978,7 +978,8 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798636270262",
