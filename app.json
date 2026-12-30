@@ -1,23 +1,28 @@
 {
- "name": "Stickers",
+ "name": "StickerHub",
  "category": "Tools",
- "tagline": "Fun sticker packs for WhatsApp and Kural.",
+ "tagline": "Stickers for every mood: WhatsApp and Kural.",
  "icon": "assets/icon-512.png",
  "features": [
   [
-   "Browse packs",
-   "Find packs by category.",
+   "Browse and search",
+   "Find packs by name or category.",
    "icons"
   ],
   [
    "Add to your chat app",
-   "Add a pack to WhatsApp or Kural from the Stickers app.",
+   "Add a pack to WhatsApp or Kural.",
    "plus"
   ],
   [
    "Animated stickers",
-   "Enjoy moving packs as well as still ones.",
+   "Moving packs for WhatsApp.",
    "film"
+  ],
+  [
+   "Make your own",
+   "Create packs from your pictures, saved on your phone.",
+   "images"
   ],
   [
    "Share your own",
@@ -27,12 +32,12 @@
  ],
  "faq": [
   [
-   "What is Stickers?",
+   "What is StickerHub?",
    "Sticker packs from intekstore for WhatsApp and Kural."
   ],
   [
    "How do I add a pack?",
-   "Get the Stickers app, then tap Add to WhatsApp or Add to Kural."
+   "Get the StickerHub app, then tap Add to WhatsApp or Add to Kural."
   ],
   [
    "Can I submit my own pack?",
@@ -44,6 +49,14 @@
   ]
  ],
  "privacy": [
+  [
+   "Advertising",
+   "The Android app shows ads using Google AdMob. Google may collect device information, including the advertising ID, to show and measure ads. See policies.google.com/privacy."
+  ],
+  [
+   "Your own packs",
+   "Packs you make in the app are stored on your phone unless you add or send them to another app."
+  ],
   [
    "The website",
    "There are no user accounts. GitHub hosts the site and receives normal connection details such as your IP address. A temporary copy of the app and version list is kept in your browser."
@@ -78,5 +91,12 @@
    "Other services",
    "WhatsApp and Kural have their own terms. intekstore is not affiliated with WhatsApp."
   ]
- ]
+ ],
+ "version": "1.0 (build 2)",
+ "screenshots": [
+  "assets/screens/home.png",
+  "assets/screens/pack.png",
+  "assets/screens/create.png"
+ ],
+ "poster": "assets/poster.jpg"
 }
