@@ -1141,5 +1141,17 @@
    "s19.webp",
    "s20.webp"
   ]
+ },
+ {
+  "id": "p1798654041489",
+  "name": "Memes",
+  "cat": "Funny",
+  "by": "Palani",
+  "version": "1798654041489",
+  "anim": true,
+  "files": [
+   "s1.webp",
+   "s2.webp"
+  ]
  }
 ]
