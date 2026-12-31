@@ -1540,9 +1540,9 @@
  {
   "id": "p1798737862971",
   "name": "Friendship 2",
-  "cat": "Cinema",
-  "by": "",
-  "version": "1798737862972",
+  "cat": "Friends",
+  "by": "Palani",
+  "version": "1798737885709",
   "anim": false,
   "files": [
    "s1.webp",
@@ -1575,6 +1575,7 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  }
 ]
