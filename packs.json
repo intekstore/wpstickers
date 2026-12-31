@@ -1498,10 +1498,10 @@
  },
  {
   "id": "p1798737349907",
-  "name": "Racoon & Axolotl",
+  "name": "Friendship",
   "cat": "Friends",
   "by": "Palani",
-  "version": "1798737349907",
+  "version": "1798737375477",
   "anim": false,
   "files": [
    "s1.webp",
@@ -1534,6 +1534,7 @@
    "s28.webp",
    "s29.webp",
    "s30.webp"
-  ]
+  ],
+  "featured": []
  }
 ]
