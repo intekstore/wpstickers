@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>StickerHub notifications</title>
+<style>body{margin:0;font:16px system-ui;background:#f4f1ff;color:#1d1147}header{background:#060E3C;color:#fff;padding:22px;text-align:center}
+form{max-width:440px;margin:20px auto;padding:20px;background:#fff;border-radius:18px}input,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #bbb;font:inherit}button{background:#060E3C;color:#fff}p{text-align:center}</style>
+<header><h2>Send a notification</h2></header>
+<form id="f"><input id="u" placeholder="Username" autocomplete="username" required><input id="k" type="password" placeholder="Password" autocomplete="current-password" required>
+<input id="t" placeholder="Title" maxlength="60" required><textarea id="m" placeholder="Message" rows="3" maxlength="200" required></textarea>
+<input id="l" type="url" placeholder="Link (optional, https://...)" pattern="https://.*"><button id="b">Send to all users</button><p id="s" role="status"></p></form>
+<script>
+const $=i=>document.getElementById(i), API='https://api.github.com/repos/intekstore/wpstickers/contents/notice.json';
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('s').textContent='Sending…';
+  try{const h={Authorization:'Bearer '+$('k').value.trim(),Accept:'application/vnd.github+json'};
+    const old=await fetch(API+'?ref=main',{headers:h,cache:'no-store'});
+    if([401,403].includes(old.status))throw Error('Username or password is incorrect');
+    if(!old.ok&&old.status!==404)throw Error('GitHub error '+old.status);
+    const json=JSON.stringify({id:Date.now(),title:$('t').value.trim(),message:$('m').value.trim(),url:$('l').value.trim()});
+    const content=btoa(String.fromCharCode(...new TextEncoder().encode(json)));
+    const r=await fetch(API,{method:'PUT',headers:h,body:JSON.stringify({message:'Send notification',branch:'main',content,sha:old.ok?(await old.json()).sha:undefined})});
+    if([401,403,404].includes(r.status))throw Error('Username or password is incorrect');
+    if(!r.ok)throw Error('GitHub error '+r.status);
+    $('s').textContent='Sent. Phones receive it when they next check.';$('t').value=$('m').value=$('l').value=''}
+  catch(x){$('s').textContent=x.message}$('b').disabled=false};
+</script></html>
