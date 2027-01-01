@@ -2161,7 +2161,7 @@
   "name": "Doremon 1",
   "cat": "Cartoon",
   "by": "Palani",
-  "version": "1798789013744",
+  "version": "1798789021258",
   "anim": false,
   "files": [
    "s30.webp",
@@ -2195,6 +2195,8 @@
    "s28.webp",
    "s29.webp"
   ],
-  "featured": []
+  "featured": [
+   "s30.webp"
+  ]
  }
 ]
