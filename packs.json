@@ -1074,9 +1074,9 @@
  {
   "id": "p1798658908266",
   "name": "Shinchan 2",
-  "cat": "Kids",
+  "cat": "Cartoon",
   "by": "Palani",
-  "version": "1798658908266",
+  "version": "1798790212600",
   "anim": false,
   "files": [
    "s1.webp",
@@ -1104,7 +1104,8 @@
    "s23.webp",
    "s24.webp",
    "s25.webp"
-  ]
+  ],
+  "featured": []
  },
  {
   "id": "p1798658971810",
